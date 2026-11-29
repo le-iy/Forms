@@ -61,6 +61,7 @@
         // GED0083L — Physics 2 Laboratory
         "./SUBJECTS/quizzes/GED0083L/short-quiz-3.js",
         "./SUBJECTS/quizzes/GED0083L/short-quiz-2.js",
+        "./SUBJECTS/quizzes/GED0083L/short-quiz-1.js",
 
         // IT0015 — Networking 2
         "./SUBJECTS/quizzes/IT0015/diagnostic-2.js",
@@ -78,6 +79,8 @@
 
         // IT0035L — Applied Operating System Laboratory
         "./SUBJECTS/quizzes/IT0035L/midterm-exam.js",
+        "./SUBJECTS/quizzes/IT0035L/it0035l-m1-ch02-exam.js",
+        "./SUBJECTS/quizzes/IT0035L/it0035l-m1-ch03-exam.js",
 
         // IT0037 — System Analysis and Design
         "./SUBJECTS/quizzes/IT0037/diagnostic-2.js",
