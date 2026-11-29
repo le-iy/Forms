@@ -2,7 +2,7 @@ window.PandoraQuizzes.register({
   id: "IT0035L-M4-CH09-EXAM",
   subject: "IT0035L",
   module: 4,
-  title: "Chapter 09 Exam",
+  title: "Chapter 09 Exam - Netacad",
   kind: "exam",
   version: 1,
   description: "Consolidated Chapter 09 exam containing 21 unique questions collected from seven exam attempts, covering lossless and lossy compression, compression algorithms, gzip, bzip2, xz, tar archives, ZIP archives, and selective file extraction.",

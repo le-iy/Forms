@@ -2,7 +2,7 @@ window.PandoraQuizzes.register({
   id: "IT0035L-M4-CH08-EXAM",
   subject: "IT0035L",
   module: 4,
-  title: "Chapter 08 Exam",
+  title: "Chapter 08 Exam - Netacad",
   kind: "exam",
   version: 1,
   description: "Consolidated Chapter 08 exam containing 13 unique questions collected from six exam attempts, covering file management commands, copying, deleting, renaming, timestamps, glob characters, and filename pattern matching.",

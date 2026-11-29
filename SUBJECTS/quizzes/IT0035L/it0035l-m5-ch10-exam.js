@@ -2,7 +2,7 @@ window.PandoraQuizzes.register({
   id: "IT0035L-M5-CH10-EXAM",
   subject: "IT0035L",
   module: 5,
-  title: "Chapter 10 Exam",
+  title: "Chapter 10 Exam - Netacad",
   kind: "exam",
   version: 1,
   description: "Consolidated Chapter 10 exam containing 22 unique questions collected from eight exam attempts, covering standard input and output streams, pipes, redirection, text processing, regular expressions, grep, egrep, head, sort, cut, wc, nl, and text pagers.",

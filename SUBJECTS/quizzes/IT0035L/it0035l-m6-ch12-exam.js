@@ -2,7 +2,7 @@ window.PandoraQuizzes.register({
   id: "IT0035L-M6-CH12-EXAM",
   subject: "IT0035L",
   module: 6,
-  title: "Chapter 12 Exam",
+  title: "Chapter 12 Exam - Netacad",
   kind: "exam",
   version: 1,
   description: "Consolidated Chapter 12 exam containing 14 unique questions collected from five exam attempts, covering computer hardware, CPU architectures, physical and virtual memory, bus systems, storage devices, disk partitioning, device filenames, video connectors, device drivers, and hardware information commands.",

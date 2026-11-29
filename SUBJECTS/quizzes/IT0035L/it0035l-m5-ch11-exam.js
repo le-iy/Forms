@@ -2,7 +2,7 @@ window.PandoraQuizzes.register({
   id: "IT0035L-M5-CH11-EXAM",
   subject: "IT0035L",
   module: 5,
-  title: "Chapter 11 Exam",
+  title: "Chapter 11 Exam - Netacad",
   kind: "exam",
   version: 1,
   description: "Consolidated Chapter 11 exam containing 18 unique questions collected from six exam attempts, covering shell scripting, text editors, interpreters, variables, positional arguments, command substitution, arithmetic expansion, conditional statements, loops, user input, exit codes, and numeric comparisons.",
