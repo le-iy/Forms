@@ -16,11 +16,14 @@
   };
 
   function iconGroupPath(group) {
-    const themed = { "Hangyodon Pixel": "hangyodon/pixel", "Hangyodon Stickers 01": "hangyodon/stickers-01", "Hangyodon Stickers 02": "hangyodon/stickers-02" };
+    const themed = { "Kuromi Defaults": "kuromi/defaults", "Kuromi Alternates": "kuromi/alternates", "Kuromi Extras": "kuromi/extras", "Hangyodon Pixel": "hangyodon/pixel", "Hangyodon Stickers 01": "hangyodon/stickers-01", "Hangyodon Stickers 02": "hangyodon/stickers-02" };
     return themed[group] || group.toLowerCase().replace(/ & /g, "-").replace(/ /g, "-");
   }
 
   const groups = {
+    "Kuromi Defaults": ["at-the-desk","book-stack","checklist","doorway","fill-it-in","headphones","heart-hug","page-peek","reading-break","swatch-mixer"],
+    "Kuromi Alternates": ["bat-cape","big-yawn","bow-tie","bunny-buddy","candy-swirl","chat-bubble","chef-hat","color-lab","cozy-hoodie","cupcake","flashcard-flip","flower-crown","folder-peek","happy-tears","heart-balloon","heart-eyes","magnifying-glass","paper-delivery","piano-time","planner-stamp","plush-bat","skull-plush","sleep-cap","spider-heart","star-wand","survey-check","tea-service","tiny-drummer","tiny-tantrum","window-seat"],
+    "Kuromi Extras": ["boba-break","guitar-jam","heart-shades","love-letter","moon-nap","ribbon-wink"],
     "Hangyodon Pixel": ["home","subjects","reviewers","practice-links","quiz","favorites","tasks","settings","pdf","forms"],
     "Hangyodon Stickers 01": ["chef-hangyodon","clover-day","detective","headphone-hangyodon","pajama-buddy","party-hat","peek-a-boo","pool-float","rose-bouquet","study-with-sayuri","thinking-at-the-desk","thumbs-up"],
     "Hangyodon Stickers 02": ["bedtime-story","birthday-balloons","bow-tie","bubble-mail","bunny-plush","candy-heart","cozy-scarf","document-delivery","flashcard-drill","goofy-grin","happy-tears","ice-cream-cone","library-stack","midnight-nap","ninja-hood","paint-swatches","planner-stamp","rainy-doorstep","sayuri-hat","survey-check"],
@@ -64,7 +67,7 @@
 
   function editor(icons, opened, themeDefaults) {
     const safe = normalize(icons);
-    const choices = Object.entries(groups).filter(([group]) => iconGroupPath(group).startsWith("hangyodon/") === Boolean(themeDefaults)).map(([group, names]) => {
+    const choices = Object.entries(groups).filter(([group]) => themeDefaults ? iconGroupPath(group).startsWith(themeDefaults.home.split("/")[0] + "/") : !/^(hangyodon|kuromi)\//.test(iconGroupPath(group))).map(([group, names]) => {
       const category = iconGroupPath(group);
       return `<section><h5>${group}</h5><div class="p-icon-grid">${names.map(name => {
         const id = category + "/" + name;
