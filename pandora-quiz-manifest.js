@@ -82,6 +82,8 @@
         "./SUBJECTS/quizzes/IT0049/formative-3.js",
         "./SUBJECTS/quizzes/IT0049/summative-1.js",
         "./SUBJECTS/quizzes/IT0049/summative-3.js",
+        "./SUBJECTS/quizzes/IT0049/formative-5.js",
+        "./SUBJECTS/quizzes/IT0049/summative-2.js",
 
         // IT0204 — Cybersecurity and Privacy
         "./SUBJECTS/quizzes/IT0204/summative-1.js",
