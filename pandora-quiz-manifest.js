@@ -96,6 +96,8 @@
         "./SUBJECTS/quizzes/IT0035L/it0035l-m7-ch16-exam.js",
         "./SUBJECTS/quizzes/IT0035L/it0035l-m8-ch17-exam.js",
         "./SUBJECTS/quizzes/IT0035L/it0035l-m8-ch18-exam.js",
+        "./SUBJECTS/quizzes/IT0035L/it0035l-final-exam.js",
+        "./SUBJECTS/quizzes/IT0035L/it0035l-final-comprehensive-exam.js",
 
         // IT0037 — System Analysis and Design
         "./SUBJECTS/quizzes/IT0037/diagnostic-2.js",
