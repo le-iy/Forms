@@ -1492,6 +1492,8 @@
     // EDITORIAL SECTIONS WITHIN EACH MODULE
     // ==========================================
 
+    function isIT0204ExamResource(resource) { return ["FINALS Bulk Prep - GIZMO", "IT0204 Points", "IT0204 Points 2"].includes(resource.title); }
+
     function moduleEditorialSections(resources) {
         const sections = [
             {
@@ -1682,14 +1684,11 @@
             </div>
 
             <div class="subject-view-filter" data-view="modules" role="group" aria-label="Subject content"><button type="button" class="chip" data-subject-view="modules" aria-pressed="true">Modules</button><button type="button" class="chip" data-subject-view="exams" aria-pressed="false">Exams</button></div>
-            <div class="subject-view-filter" data-view="modules" role="group" aria-label="Subject content"><button type="button" class="chip active" data-content-view="modules" aria-pressed="true">Modules</button><button type="button" class="chip" data-content-view="exams" aria-pressed="false">Exams</button></div><div class="academic-module-list"><p class="empty subject-exams-empty">No exams added yet.</p>
+            <div class="subject-view-filter" data-view="modules" role="group" aria-label="Subject content"><button type="button" class="chip active" data-content-view="modules" aria-pressed="true">Modules</button><button type="button" class="chip" data-content-view="exams" aria-pressed="false">Exams</button></div><div class="academic-module-list"><p class="empty subject-exams-empty">No exams added yet.</p>${(() => { const examResources = subject.id === "IT0204" ? list.filter(isIT0204ExamResource) : []; if (!examResources.length) return ""; return `<details class="academic-module" data-pq-quiz-only-module="Exams" data-exam-resources><summary class="academic-module-heading"><span class="academic-module-number" aria-hidden="true">${window.PandoraIcons.icon("quiz")}</span><span class="academic-module-title"><strong>Exams</strong><small>Exam prep materials</small></span><span class="academic-module-chevron" aria-hidden="true">⌄</span></summary><div class="academic-module-body">${moduleEditorialSections(examResources)}</div></details>`; })()}
                 ${modules.length
                     ? modules.map((number, index) => {
 
-                        const resources = list.filter(
-                            resource =>
-                                (resource.module ?? "Other") === number
-                        );
+                        const resources = list.filter(resource => (resource.module ?? "Other") === number && (subject.id !== "IT0204" || !isIT0204ExamResource(resource))); if (!resources.length && subject.id === "IT0204" && list.some(resource => (resource.module ?? "Other") === number && isIT0204ExamResource(resource))) return "";
 
                         const label = number === "Other"
                             ? "Other Resources"
