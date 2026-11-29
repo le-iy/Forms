@@ -1252,7 +1252,7 @@
 
                         <div class="meta">
                             ${safe(quiz.subject)}
-                            · Module ${safe(quiz.module)}
+                            · ${quiz.module === "Exams" ? "Exams" : `Module ${safe(quiz.module)}`}
                             · ${safe(total)} questions
                         </div>
 
@@ -1681,7 +1681,8 @@
                 </div>
             </div>
 
-            <div class="academic-module-list">
+            <div class="subject-view-filter" data-view="modules" role="group" aria-label="Subject content"><button type="button" class="chip" data-subject-view="modules" aria-pressed="true">Modules</button><button type="button" class="chip" data-subject-view="exams" aria-pressed="false">Exams</button></div>
+            <div class="subject-view-filter" data-view="modules" role="group" aria-label="Subject content"><button type="button" class="chip active" data-content-view="modules" aria-pressed="true">Modules</button><button type="button" class="chip" data-content-view="exams" aria-pressed="false">Exams</button></div><div class="academic-module-list"><p class="empty subject-exams-empty">No exams added yet.</p>
                 ${modules.length
                     ? modules.map((number, index) => {
 
@@ -4267,3 +4268,8 @@
     render();
 
 })();
+
+document.addEventListener("click", event => { const button = event.target.closest?.("button[data-subject-view]"); if (!button) return; const group = button.closest(".subject-view-filter"); group.dataset.view = button.dataset.subjectView; group.querySelectorAll("button[data-subject-view]").forEach(item => item.setAttribute("aria-pressed", String(item === button))); });
+
+/* Subject filter click handler */
+document.addEventListener("click", event => { const button = event.target.closest?.(".subject-view-filter button[data-content-view]"); if (!button) return; const group = button.parentElement; const list = group.nextElementSibling; if (!list?.matches(".academic-module-list")) return; group.dataset.view = list.dataset.contentView = button.dataset.contentView; for (const item of group.querySelectorAll("button")) { item.classList.toggle("active", item === button); item.setAttribute("aria-pressed", String(item === button)); } event.stopImmediatePropagation(); }, true);
