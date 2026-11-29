@@ -6,7 +6,7 @@ window.PandoraQuizzes.register({
   kind: "exam",
   version: 1,
   description: "Consolidated Chapter 10 exam containing 22 unique questions collected from eight exam attempts, covering standard input and output streams, pipes, redirection, text processing, regular expressions, grep, egrep, head, sort, cut, wc, nl, and text pagers.",
-  createdAt: "2026-11-29T00:00:00+08:00",
+  createdAt: "2026-11-30T00:22:00+08:00",
   showOnHome: true,
 
   questions: [

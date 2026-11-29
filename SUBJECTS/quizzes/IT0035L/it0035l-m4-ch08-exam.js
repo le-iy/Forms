@@ -6,7 +6,7 @@ window.PandoraQuizzes.register({
   kind: "exam",
   version: 1,
   description: "Consolidated Chapter 08 exam containing 13 unique questions collected from six exam attempts, covering file management commands, copying, deleting, renaming, timestamps, glob characters, and filename pattern matching.",
-  createdAt: "2026-11-29T00:00:00+08:00",
+  createdAt: "2026-11-30T00:21:00+08:00",
   showOnHome: true,
 
   questions: [

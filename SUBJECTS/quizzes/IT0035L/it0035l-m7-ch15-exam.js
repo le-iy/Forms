@@ -2,11 +2,11 @@ window.PandoraQuizzes.register({
   id: "IT0035L-M7-CH15-EXAM",
   subject: "IT0035L",
   module: 7,
-  title: "Chapter 15 Exam",
+  title: "Chapter 15 Exam - Netacad",
   kind: "exam",
   version: 1,
   description: "Consolidated Chapter 15 exam containing 32 unique questions collected from nine exam attempts, covering Linux user accounts, group membership, UID and GID, password storage, password aging, root access, sudo privileges, user authentication, login records, system uptime, and the Unix Epoch.",
-  createdAt: "2026-11-30T00:00:00+08:00",
+  createdAt: "2026-11-30T00:26:00+08:00",
   showOnHome: true,
 
   questions: [

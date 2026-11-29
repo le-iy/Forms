@@ -6,7 +6,7 @@ window.PandoraQuizzes.register({
   kind: "exam",
   version: 1,
   description: "Consolidated Chapter 09 exam containing 21 unique questions collected from seven exam attempts, covering lossless and lossy compression, compression algorithms, gzip, bzip2, xz, tar archives, ZIP archives, and selective file extraction.",
-  createdAt: "2026-11-29T00:00:00+08:00",
+  createdAt: "2026-11-30T00:21:22+08:00",
   showOnHome: true,
 
   questions: [

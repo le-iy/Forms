@@ -6,7 +6,7 @@ window.PandoraQuizzes.register({
   kind: "exam",
   version: 1,
   description: "Consolidated Chapter 13 exam containing 21 unique questions collected from six exam attempts, covering the Linux filesystem hierarchy, kernel information, pseudo-filesystems, process management, memory statistics, system load averages, kernel parameters, system logging, and administrative directories.",
-  createdAt: "2026-11-29T00:00:00+08:00",
+  createdAt: "2026-11-30T00:24:00+08:00",
   showOnHome: true,
 
   questions: [

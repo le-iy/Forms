@@ -6,7 +6,7 @@ window.PandoraQuizzes.register({
   kind: "exam",
   version: 1,
   description: "Consolidated Chapter 12 exam containing 14 unique questions collected from five exam attempts, covering computer hardware, CPU architectures, physical and virtual memory, bus systems, storage devices, disk partitioning, device filenames, video connectors, device drivers, and hardware information commands.",
-  createdAt: "2026-11-29T00:00:00+08:00",
+  createdAt: "2026-11-30T00:23:00+08:00",
   showOnHome: true,
 
   questions: [

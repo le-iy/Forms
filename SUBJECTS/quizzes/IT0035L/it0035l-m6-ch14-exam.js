@@ -6,7 +6,7 @@ window.PandoraQuizzes.register({
   kind: "exam",
   version: 1,
   description: "Consolidated Chapter 14 exam containing 16 unique questions collected from five exam attempts, covering network hosts, network services, TCP/IP, IPv4 addressing, network packets, routing tables, network configuration, DNS resolution, DHCP, SSH remote access, and socket statistics.",
-  createdAt: "2026-11-29T00:00:00+08:00",
+  createdAt: "2026-11-30T00:25:00+08:00",
   showOnHome: true,
 
   questions: [
