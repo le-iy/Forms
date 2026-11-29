@@ -2,9 +2,9 @@
 window.PandoraQuizzes.register({
   id: "IT0035-M02-MIDTERM",
   subject: "IT0035",
-  module: 2,
+  module: "Exams",
   title: "Midterm Examination",
-  kind: "summative",
+  kind: "exam",
   version: 1,
   description: "45-question midterm examination covering operating systems, distributed systems, process management, and CPU scheduling. Original score: 58/60.",
   createdAt: "2026-11-07T02:28:19+08:00",
