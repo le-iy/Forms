@@ -59,6 +59,8 @@
         "./SUBJECTS/quizzes/GED0083/formative-9.js",
 
         // GED0083L — Physics 2 Laboratory
+        "./SUBJECTS/quizzes/GED0083L/short-quiz-3.js",
+        "./SUBJECTS/quizzes/GED0083L/short-quiz-2.js",
 
         // IT0015 — Networking 2
         "./SUBJECTS/quizzes/IT0015/diagnostic-2.js",
@@ -79,7 +81,7 @@
 
         // IT0037 — System Analysis and Design
         "./SUBJECTS/quizzes/IT0037/diagnostic-2.js",
-        
+
         // IT0049 — Web System Technologies
         "./SUBJECTS/quizzes/IT0049/formative-3.js",
         "./SUBJECTS/quizzes/IT0049/summative-1.js",
