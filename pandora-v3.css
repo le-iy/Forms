@@ -3212,3 +3212,30 @@ body:has(#nav [data-page="favorites"].active) #content > .resource-list .resourc
 .p-icon-dialog .p-icon-grid button { min-width: 0; min-height: 94px; grid-template-rows: 48px auto; align-content: start; gap: 6px; padding: 8px 6px; background: var(--panel); font-size: 12px; line-height: 1.25; text-align: center; overflow-wrap: anywhere; }
 .p-icon-dialog .p-icon-grid button:hover { background: var(--panel-rose); border-color: var(--accent); }
 .p-icon-dialog .p-icon-grid .p-icon-preview { width: 48px; height: 48px; background: transparent; border-radius: 0; }
+
+/* Custom Theme section navigation */
+.theme-studio [data-pu-studio-guide] { padding: 12px; border: 1px solid var(--border); border-radius: 12px; background: var(--panel-soft); }
+.theme-studio [data-pu-studio-guide] p, .theme-studio .pu-theme-packs > p { margin: 0 0 10px; color: var(--muted); font-size: 13px; line-height: 1.45; }
+.theme-studio [data-pu-studio-guide] [role="group"] { display: flex; flex-wrap: wrap; gap: 6px; }
+.theme-studio [data-pu-jump] { min-height: 40px; padding: 6px 10px; border: 1px solid var(--border); border-radius: 8px; background: var(--panel); color: var(--text); font: inherit; font-size: 13px; cursor: pointer; }
+.theme-studio [data-pu-jump]:hover { background: var(--panel-rose); }
+.theme-studio .pu-theme-packs > h3 { margin: 0 0 4px; font: 700 22px/1.25 Georgia, serif; }
+.theme-studio .pu-pack-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 250px), 1fr)); gap: 10px; }
+.theme-studio .pu-pack-grid > .builder-result { margin: 0; min-width: 0; }
+.theme-studio .pu-pack-grid .builder-result-top { flex-wrap: wrap; gap: 8px; }
+.theme-studio [data-pu-root]:has(.pu-theme-packs) > .studio-divider:first-child { display: none; }
+.theme-studio :is(.builder-heading, .pu-theme-packs, .pu-heading, .pu-saved-list, label[for="pu-name"]) { scroll-margin-top: 20px; }
+
+.theme-studio [data-studio-section="custom"] [data-pu-root] > .studio-divider:has(~ .pu-heading) { display: none; }
+
+/* Custom Theme section spacing */
+.theme-studio [data-studio-section="custom"] :is(.builder-panel, [data-pu-root]) > .studio-divider { display: none; }
+.theme-studio [data-studio-section="custom"] .builder-panel > .pu-theme-packs { margin-block-end: clamp(12px, 2vw, 22px); }
+.theme-studio [data-studio-section="custom"] .builder-panel > [data-pu-root] { margin-block-start: 14px; }
+.theme-studio [data-studio-section="custom"] [data-pu-root] > .pu-heading { margin-block-end: 10px; }
+.theme-studio [data-studio-section="custom"] [data-pu-root] > .p-icon-editor { margin-block: 24px 0; }
+.theme-studio [data-studio-section="custom"] [data-pu-root] > h3:has(+ label[for="pu-name"]), .theme-studio [data-studio-section="custom"] [data-pu-root] > h3:has(+ .pu-theme-help) { margin-block-start: 28px; }
+.theme-studio [data-studio-section="custom"] [data-pu-root] > .pu-actions { gap: 8px; margin-block-start: 10px; }
+
+/* Subject header to modules gap */
+.back-btn + .hero.compact ~ .academic-module-list { padding-block-start: 16px; }
