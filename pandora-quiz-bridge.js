@@ -500,7 +500,7 @@
         // Remove outdated quiz-only modules when
         // they no longer have registered quizzes.
         moduleList.querySelectorAll(
-            "[data-pq-quiz-only-module]"
+            "[data-pq-quiz-only-module]:not([data-exam-resources])"
         ).forEach(details => {
             const number = details.dataset.pqQuizOnlyModule === "Exams" ? "Exams" : Number(
                 details.dataset.pqQuizOnlyModule
