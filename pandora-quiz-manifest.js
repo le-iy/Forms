@@ -75,9 +75,11 @@
         "./SUBJECTS/quizzes/IT0035/formative-3.js",
 
         // IT0035L — Applied Operating System Laboratory
+        "./SUBJECTS/quizzes/IT0035L/midterm-exam.js",
 
         // IT0037 — System Analysis and Design
-
+        "./SUBJECTS/quizzes/IT0037/diagnostic-2.js",
+        
         // IT0049 — Web System Technologies
         "./SUBJECTS/quizzes/IT0049/formative-3.js",
         "./SUBJECTS/quizzes/IT0049/summative-1.js",
