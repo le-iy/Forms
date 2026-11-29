@@ -3239,3 +3239,22 @@ body:has(#nav [data-page="favorites"].active) #content > .resource-list .resourc
 
 /* Subject header to modules gap */
 .back-btn + .hero.compact ~ .academic-module-list { padding-block-start: 16px; }
+
+/* Subject Exams accordion */
+.academic-module + .academic-module[data-pq-quiz-only-module='Exams'] { margin-block-start: 12px; }
+.academic-module[data-pq-quiz-only-module='Exams'] .academic-module-number :is(img, svg) { width: 24px; height: 24px; }
+
+/* Subject content filters */
+.subject-view-filter{display:flex;flex-wrap:wrap;gap:8px;margin-block-start:16px}.subject-view-filter label{position:relative;display:inline-flex;align-items:center;min-height:40px;padding:0 16px;border:1px solid var(--border);border-radius:12px;background:var(--panel);color:var(--text);cursor:pointer}.subject-view-filter input{position:absolute;opacity:0}.subject-view-filter button[aria-pressed="true"]{background:var(--panel-rose);border-color:var(--accent);font-weight:700}.subject-view-filter button:focus-visible{outline:2px solid var(--accent-strong);outline-offset:2px}#content .subject-view-filter + .academic-module-list{padding-block-start:12px}.subject-view-filter + .academic-module-list > .subject-exams-empty{display:none}.subject-view-filter[data-view='modules'] + .academic-module-list > [data-pq-quiz-only-module='Exams'],.subject-view-filter[data-view='modules'] + .academic-module-list:has(> details.academic-module:not([data-pq-quiz-only-module='Exams'])) > .empty,.subject-view-filter[data-view='exams'] + .academic-module-list > :not([data-pq-quiz-only-module='Exams']){display:none}.subject-view-filter[data-view='exams'] + .academic-module-list:not(:has(> [data-pq-quiz-only-module='Exams'])) > .subject-exams-empty{display:block}
+
+/* Subject filter display */
+.subject-view-filter{position:relative;z-index:2;display:flex;gap:8px;margin-block-start:16px}.subject-view-filter button{cursor:pointer}.subject-view-filter button.active{background:var(--panel-rose);border-color:var(--accent);color:var(--text)}.subject-view-filter + .academic-module-list > .subject-exams-empty,.subject-view-filter + .academic-module-list:not([data-content-view='exams']) > [data-pq-quiz-only-module='Exams'],.subject-view-filter + .academic-module-list[data-content-view='exams'] > :not([data-pq-quiz-only-module='Exams']){display:none!important}.subject-view-filter + .academic-module-list[data-content-view='exams']:not(:has(> [data-pq-quiz-only-module='Exams'])) > .subject-exams-empty{display:block!important}
+
+/* Hide duplicate subject filters */
+#content .subject-view-filter:has(~ .subject-view-filter + .academic-module-list) { display: none !important; }
+
+/* Subject tab bar */
+#content .subject-view-filter:has(+ .academic-module-list){display:grid;grid-template-columns:repeat(2,minmax(0,1fr));width:min(100%,260px);box-sizing:border-box;gap:4px;margin-block-start:20px;padding:4px;border:1px solid var(--border);border-radius:14px;background:var(--panel-soft,var(--panel))}#content .subject-view-filter:has(+ .academic-module-list) > button.chip{position:relative;min-height:44px;margin:0;padding:8px 14px;border:1px solid transparent;border-radius:10px;background:transparent;color:var(--text);text-align:center}#content .subject-view-filter:has(+ .academic-module-list) > button.chip:hover{background:var(--panel)}#content .subject-view-filter:has(+ .academic-module-list) > button[aria-pressed='true']{background:var(--panel);border-color:var(--border);font-weight:700}#content .subject-view-filter:has(+ .academic-module-list) > button[aria-pressed='true']::after{content:'';position:absolute;inset-inline:32%;bottom:3px;height:2px;border-radius:2px;background:var(--accent-strong)}#content .subject-view-filter > button:focus-visible{outline:2px solid var(--accent-strong);outline-offset:2px}#content .subject-view-filter + .academic-module-list{padding-block-start:16px}
+
+/* Text-only module section headers */
+.academic-module-body .editorial-section-heading > .editorial-section-icon { display: none; }
