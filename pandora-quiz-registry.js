@@ -33,7 +33,7 @@
 
     const supportedKinds = Object.freeze([
         "formative",
-        "summative",
+        "summative", "exam",
         "practice"
     ]);
 
@@ -492,7 +492,7 @@
 
         const id = String(quiz.id ?? "").trim();
         const subject = normalizeSubject(quiz.subject);
-        const module = Number(quiz.module);
+        const module = quiz.module === "Exams" ? "Exams" : Number(quiz.module);
         const title = String(quiz.title ?? "").trim();
 
         const kind = String(quiz.kind ?? "practice")
@@ -517,8 +517,8 @@
         }
 
         if (
-            !Number.isSafeInteger(module) ||
-            module <= 0
+            module !== "Exams" && (!Number.isSafeInteger(module) ||
+            module <= 0)
         ) {
             fail(
                 `Quiz "${id}" needs a valid module number.`
@@ -673,7 +673,7 @@
 
         const module = filters.module == null
             ? null
-            : Number(filters.module);
+            : filters.module === "Exams" ? "Exams" : Number(filters.module);
 
         const kind = filters.kind
             ? String(filters.kind)
@@ -736,7 +736,7 @@
             })
             .sort((a, b) =>
                 a.subject.localeCompare(b.subject) ||
-                a.module - b.module ||
+                (a.module === "Exams" ? Infinity : a.module) - (b.module === "Exams" ? Infinity : b.module) ||
                 a.title.localeCompare(b.title)
             )
             .map(quiz => ({
