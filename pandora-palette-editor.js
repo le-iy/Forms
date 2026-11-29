@@ -108,6 +108,13 @@
   }
 
   const hangyodonPack = { id: "theme-pack-hangyodon", name: "Hangyodon", pack: "hangyodon", colors: { "--bg": "#e6f6f3", "--panel": "#fffdf5", "--panel-soft": "#eef9f7", "--panel-rose": "#f8c5ce", "--text": "#233942", "--muted": "#4b666c", "--accent": "#287982", "--accent-strong": "#185860", "--border": "#bbdcd8", "--sidebar": "#f0fbf9", "--tag": "#d0ede9", "--button-text": "#ffffff" }, icons: Object.fromEntries(Object.entries({ home: "home", subjects: "subjects", reviewers: "reviewers", practice: "practice-links", quiz: "quiz", favorites: "favorites", tasks: "tasks", settings: "settings", pdf: "pdf", form: "forms" }).map(([slot, icon]) => [slot, "hangyodon/pixel/" + icon])) };
+  const kuromiPack = {
+    id: "theme-pack-kuromi", name: "Kuromi", pack: "kuromi",
+    colors: { "--bg": "#f4ecfa", "--panel": "#fff9fd", "--panel-soft": "#f1e5f8", "--panel-rose": "#f8d3e9", "--text": "#25202d", "--muted": "#675671", "--accent": "#784fa3", "--accent-strong": "#583579", "--border": "#ddcde9", "--sidebar": "#faf1fc", "--tag": "#cab3ec", "--button-text": "#ffffff" },
+    icons: Object.fromEntries(Object.entries({ home: "doorway", subjects: "book-stack", reviewers: "reading-break", practice: "headphones", quiz: "at-the-desk", favorites: "heart-hug", tasks: "checklist", settings: "swatch-mixer", pdf: "page-peek", form: "fill-it-in" }).map(([slot, icon]) => [slot, "kuromi/defaults/" + icon]))
+  };
+  const themePacks = [hangyodonPack, kuromiPack];
+  const activePackDefaults = () => themePacks.find(pack => pack.pack === active()?.pack)?.icons ?? null;
   const raw = read(KEY, {});
 
   const store = {
@@ -121,7 +128,7 @@
           id: p.id,
           name: p.name,
           colors: normalize(p.colors),
-          icons: icons.normalize(p.icons), pack: p.pack === "hangyodon" ? p.pack : undefined
+          icons: icons.normalize(p.icons), pack: themePacks.some(pack => pack.pack === p.pack) ? p.pack : undefined
         }))
       : [],
 
@@ -147,7 +154,7 @@
   const active = () =>
     store.palettes.find(
       p => p.id === store.activeId
-    ) || (store.activeId === hangyodonPack.id ? hangyodonPack : null);
+    ) || themePacks.find(pack => pack.id === store.activeId) || null;
 
   function colorsFromTheme() {
     const style = getComputedStyle(document.body);
@@ -271,10 +278,14 @@
       <div class="pu-unified" data-pu-root>
         <div class="studio-divider"></div>
 
-        <div class="builder-result">
-          <div class="builder-result-top"><strong>Hangyodon</strong><button type="button" class="pu-secondary" data-pu-hangyodon aria-pressed="${active()?.pack === "hangyodon"}">${active()?.pack === "hangyodon" ? "Restore Hangyodon Defaults" : "Apply Hangyodon"}</button></div>
-          <div class="builder-preview-colors" aria-hidden="true"><span style="background:#e6f6f3"></span><span style="background:#fffdf5"></span><span style="background:#d0ede9"></span><span style="background:#287982"></span><span style="background:#f8c5ce"></span></div>
-        </div>
+        <div class="studio-divider"></div>
+                <section class="pu-theme-packs" tabindex="-1"><h3>Theme Packs</h3><p>Apply ready-made colors and matching icons together.</p><div class="pu-pack-grid">
+        ${themePacks.map(pack => `
+          <div class="builder-result">
+            <div class="builder-result-top"><strong>${pack.name}</strong><button type="button" class="pu-secondary" data-pu-theme-pack="${pack.pack}" aria-pressed="${active()?.pack === pack.pack}">${active()?.pack === pack.pack ? "Restore " + pack.name + " Defaults" : "Apply " + pack.name}</button></div>
+            <div class="builder-preview-colors" aria-hidden="true">${["--bg","--panel","--tag","--accent","--panel-rose"].map(key => `<span style="background:${pack.colors[key]}"></span>`).join("")}</div>
+          </div>`).join("")}
+        </div></section>
         <div class="studio-divider"></div>
         <div class="pu-heading">
           <div>
@@ -302,7 +313,7 @@
 
         <div class="studio-divider"></div>
 
-        ${icons.editor(currentIcons(), iconEditorOpen, active()?.pack === "hangyodon" ? hangyodonPack.icons : null)}
+        ${icons.editor(currentIcons(), iconEditorOpen, activePackDefaults())}
 
         <div class="studio-divider"></div>
 
@@ -399,6 +410,15 @@
     `;
   }
 
+
+  function placeThemePacksAboveBuilder() {
+    const builder = document.querySelector('[data-studio-section="custom"] > .builder-panel');
+    const packs = builder?.querySelector("[data-pu-root] .pu-theme-packs");
+    if (!packs) return;
+    builder.querySelector(":scope > .pu-theme-packs")?.remove();
+    builder.prepend(packs);
+  }
+
   function mount() {
     const builder = $(
       ".theme-studio .builder-panel"
@@ -412,6 +432,7 @@
       "beforeend",
       markup()
     );
+    placeThemePacksAboveBuilder();
   }
 
   function refresh() {
@@ -425,6 +446,7 @@
 
     iconEditorOpen = $("[data-icon-editor]", root)?.open || false;
     root.outerHTML = markup();
+    placeThemePacksAboveBuilder();
 
     $("[data-pu-name]").value = name;
   }
@@ -500,7 +522,7 @@
     }
 
     const button = target.closest(
-      "[data-pu-root] button"
+      "[data-pu-root] button, .pu-theme-packs button[data-pu-theme-pack]"
     );
 
     if (!button) return;
@@ -508,11 +530,12 @@
     event.preventDefault();
     event.stopImmediatePropagation();
 
-    if (button.hasAttribute("data-pu-hangyodon")) {
-      if (activate(hangyodonPack)) {
+    if (button.dataset.puThemePack) {
+      const pack = themePacks.find(item => item.pack === button.dataset.puThemePack);
+      if (pack && activate(pack)) {
         const name = $("[data-pu-name]");
-        if (name && !name.value.trim()) name.value = "Hangyodon";
-        $("[data-pu-hangyodon]")?.focus();
+        if (name && !name.value.trim()) name.value = pack.name;
+        $(`[data-pu-theme-pack="${pack.pack}"]`)?.focus();
       }
       return;
     }
@@ -539,7 +562,7 @@
 
     if (button.dataset.iconReset) {
       const key = button.dataset.iconReset;
-      setIcon(key, active()?.pack === "hangyodon" ? hangyodonPack.icons[key] : null, `[data-icon-open="${key}"]`);
+      setIcon(key, activePackDefaults()?.[key] ?? null, `[data-icon-open="${key}"]`);
       return;
     }
 
