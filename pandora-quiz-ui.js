@@ -97,7 +97,7 @@
     }
 
     function quizMeta(quiz) {
-        return `${escapeHTML(quiz.subject)} · Module ${quiz.module}
+        return `${escapeHTML(quiz.subject)} · ${quiz.module === "Exams" ? "Exams" : `Module ${quiz.module}`}
             · ${quiz.questionCount ?? quiz.questions?.length ?? 0} questions`;
     }
 
@@ -413,7 +413,7 @@
 
                     <select data-pq-kind>
                         <option value="all">All Types</option>
-                        ${["formative", "summative", "practice"].map(kind => `
+                        ${Registry.supportedKinds.map(kind => `
                             <option value="${kind}"
                                 ${state.kind === kind ? "selected" : ""}>
                                 ${kind[0].toUpperCase() + kind.slice(1)}
@@ -505,7 +505,7 @@
         return `
             ${heading(
                 quiz.title,
-                `${quiz.subject} · Module ${quiz.module}`
+                `${quiz.subject} · ${quiz.module === "Exams" ? "Exams" : `Module ${quiz.module}`}`
             )}
 
             <section class="pq-panel pq-setup">
@@ -870,7 +870,7 @@
                 <div class="pq-player-main">
                     <div class="pq-breadcrumb">
                         ${escapeHTML(quiz.subject)}
-                        / Module ${quiz.module}
+                        / ${quiz.module === "Exams" ? "Exams" : `Module ${quiz.module}`}
                         / ${escapeHTML(quiz.title)}
                     </div>
 
@@ -1206,7 +1206,7 @@
 
                             <small>
                                 ${escapeHTML(attempt.subject)}
-                                · Module ${attempt.module}
+                                · ${attempt.module === "Exams" ? "Exams" : `Module ${attempt.module}`}
                                 · ${dateText(attempt.startedAt)}
                             </small>
 
