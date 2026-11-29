@@ -414,12 +414,12 @@
         details.innerHTML = `
             <summary class="academic-module-heading">
                 <span class="academic-module-number">
-                    ${number}
+                    ${number === "Exams" ? window.PandoraIcons.icon("quiz") : number}
                 </span>
 
                 <span class="academic-module-title">
-                    <strong>Module ${number}</strong>
-                    <small>Built-in quizzes</small>
+                    <strong>${number === "Exams" ? "Exams" : `Module ${number}`}</strong>
+                    <small>${number === "Exams" ? "Midterms and finals" : "Built-in quizzes"}</small>
                 </span>
 
                 <span class="academic-module-chevron">
@@ -440,9 +440,9 @@
             ".academic-module-number"
         )?.textContent.trim();
 
-        const number = Number(label);
+        const number = details.dataset.pqQuizOnlyModule === "Exams" ? "Exams" : Number(label);
 
-        return Number.isSafeInteger(number) && number > 0
+        if (details.dataset.pqQuizOnlyModule === "Exams") return "Exams"; return Number.isSafeInteger(number) && number > 0
             ? number
             : null;
     }
@@ -458,7 +458,7 @@
             const current = getModuleNumber(existing);
 
             // "Other Resources" goes after numbered modules.
-            return current === null || current > number;
+            return number === "Exams" ? current === null : current === null || current === "Exams" || current > number;
         });
 
         if (next) {
@@ -502,7 +502,7 @@
         moduleList.querySelectorAll(
             "[data-pq-quiz-only-module]"
         ).forEach(details => {
-            const number = Number(
+            const number = details.dataset.pqQuizOnlyModule === "Exams" ? "Exams" : Number(
                 details.dataset.pqQuizOnlyModule
             );
 
