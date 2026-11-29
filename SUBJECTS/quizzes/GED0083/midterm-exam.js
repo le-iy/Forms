@@ -2,9 +2,9 @@
 window.PandoraQuizzes.register({
   id: "GED0083-M03-MID01",
   subject: "GED0083",
-  module: 3,
+  module: "Exams",
   title: "Midterm Exam",
-  kind: "summative",
+  kind: "exam",
   version: 1,
   description: "Midterm examination covering fluid mechanics, pressure, buoyancy, temperature, thermal expansion, heat transfer, electric charge, electric fields, and Coulomb's law.",
   createdAt: "2026-11-07T01:00:00+08:00",
