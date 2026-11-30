@@ -4,7 +4,7 @@ const IT0015 = {
 
     code: "IT0015",
 
-    name: "NETWORKING 2",
+    name: "NETWORKING 2", moduleTitles: {1:"Basic Device Configuration",2:"Switching Concepts and VLANs",3:"Inter-VLAN Routing",4:"STP and EtherChannel",5:"DHCPv4, SLAAC and DHCPv6",6:"FHRP Concepts and LAN Security Concepts",7:"Switch Security Configuration",8:"WLAN Concepts and WLAN Configuration",9:"Routing Concepts",10:"IP Static Routing"},
 
     color: "#ffbc59",
 
@@ -12,6 +12,7 @@ const IT0015 = {
         formatives: [
             {
                 title: "CYU Module 1 - GFORMS",
+                assessmentGroup: "netacad-practice",
                 module: 1,
                 section: "practice",
                 description: "Src: NETACAD",
@@ -20,6 +21,7 @@ const IT0015 = {
             },
             {
                 title: "CYU Module 2 - GFORMS",
+                assessmentGroup: "netacad-practice",
                 module: 2,
                 section: "practice",
                 description: "Src: NETACAD",
@@ -28,6 +30,7 @@ const IT0015 = {
             },
             {
                 title: "CYU Module 3 - GFORMS",
+                assessmentGroup: "netacad-practice",
                 module: 3,
                 section: "practice",
                 description: "Src: NETACAD",
@@ -36,6 +39,7 @@ const IT0015 = {
             },
             {
                 title: "CYU Module 4 - GFORMS",
+                assessmentGroup: "netacad-practice",
                 module: 4,
                 section: "practice",
                 description: "Src: NETACAD",
@@ -44,6 +48,7 @@ const IT0015 = {
             },
             {
                 title: "Checkpoint 1 - GFORMS",
+                assessmentGroup: "netacad-practice",
                 section: "practice",
                 description: "Src: NETACAD",
                 link: "https://forms.cloud.microsoft/r/aB9PUCeYFN",
@@ -55,7 +60,7 @@ const IT0015 = {
 
         reviewers: [
             {
-                title: "Network Map IT0015 Mod 01.pdf",
+                title: "Basic Device Configuration",
                 module: 1,
                 section: "reviewers",
                 description: "",
@@ -63,7 +68,7 @@ const IT0015 = {
                 collabLink: "File_Bank/IT0015/Network Map_ IT0015 Mod 01.pdf"
             },
             {
-                title: "Network Map IT0015 Mod 02.pdf",
+                title: "Switching Concepts",
                 module: 2,
                 section: "reviewers",
                 description: "",
@@ -71,7 +76,7 @@ const IT0015 = {
                 collabLink: "File_Bank/IT0015/Network Map_ IT0015 Mod 02.pdf"
             },
             {
-                title: "Network Map IT0015 Mod 03.pdf",
+                title: "Inter-VLAN Routing",
                 module: 3,
                 section: "reviewers",
                 description: "",
@@ -79,7 +84,7 @@ const IT0015 = {
                 collabLink: "File_Bank/IT0015/Network Map_ IT0015 Mod 03.pdf"
             },
             {
-                title: "Network Map IT0015 Mod 04.pdf",
+                title: "STP Concepts",
                 module: 4,
                 section: "reviewers",
                 description: "",
@@ -87,7 +92,7 @@ const IT0015 = {
                 collabLink: "File_Bank/IT0015/Network Map_ IT0015 Mod 04.pdf"
             },
             {
-                title: "Network Map IT0015 Mod 05.pdf",
+                title: "DHCPv4",
                 module: 5,
                 section: "reviewers",
                 description: "",
@@ -95,7 +100,7 @@ const IT0015 = {
                 collabLink: "File_Bank/IT0015/Network Map_ IT0015 Mod 05.pdf"
             },
             {
-                title: "Network Map IT0015 Mod 06.pdf",
+                title: "FHRP Concepts",
                 module: 6,
                 section: "reviewers",
                 description: "",
@@ -103,7 +108,7 @@ const IT0015 = {
                 collabLink: "File_Bank/IT0015/Network Map_ IT0015 Mod 06.pdf"
             },
             {
-                title: "Network Map IT0015 Mod 07.pdf",
+                title: "Switch Security Configuration",
                 module: 7,
                 section: "reviewers",
                 description: "",
@@ -111,7 +116,7 @@ const IT0015 = {
                 collabLink: "File_Bank/IT0015/Network Map_ IT0015 Mod 07.pdf"
             },
             {
-                title: "Network Map IT0015 Mod 08.pdf",
+                title: "WLAN Concepts",
                 module: 8,
                 section: "reviewers",
                 description: "",
@@ -119,24 +124,24 @@ const IT0015 = {
                 collabLink: "File_Bank/IT0015/Network Map_ IT0015 Mod 08.pdf"
             },
             {
-                title: "Network Map IT0015 Mod 09.pdf",
-                module: 9,
+                title: "WLAN Configuration",
+                module: 8,
                 section: "reviewers",
                 description: "",
                 link: "File_Bank/IT0015/Network Map_ IT0015 Mod 09.pdf",
                 collabLink: "File_Bank/IT0015/Network Map_ IT0015 Mod 09.pdf"
             },
             {
-                title: "Network Map IT0015 Mod 10.pdf",
-                module: 10,
+                title: "Routing Concepts",
+                module: 9,
                 section: "reviewers",
                 description: "",
                 link: "File_Bank/IT0015/Network Map_ IT0015 Mod 10.pdf",
                 collabLink: "File_Bank/IT0015/Network Map_ IT0015 Mod 10.pdf"
             },
             {
-                title: "Network Map IT0015 Mod 11.pdf",
-                module: 11,
+                title: "IP Static Routing",
+                module: 10,
                 section: "reviewers",
                 description: "",
                 link: "File_Bank/IT0015/Network Map_ IT0015 Mod 11.pdf",

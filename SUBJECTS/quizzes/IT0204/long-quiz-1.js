@@ -3,6 +3,7 @@ window.PandoraQuizzes.register({
   id: "IT0204-M04-LQ01",
   subject: "IT0204",
   module: 4,
+  assessmentGroup: "long-quizzes",
   title: "Long Quiz 1",
   kind: "summative",
   version: 1,

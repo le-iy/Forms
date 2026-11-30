@@ -3,6 +3,7 @@ window.PandoraQuizzes.register({
   id: "GED0083L-M01-SQ01",
   subject: "GED0083L",
   module: 1,
+  assessmentGroup: "short-quizzes",
   title: "Short Quiz 1 - Buoyancy",
   kind: "formative",
   version: 1,

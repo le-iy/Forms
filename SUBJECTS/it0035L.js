@@ -9,7 +9,15 @@ const IT0035L = {
     color: "#20e99d",
 
     categories: {
-        formatives: [],
+        formatives: [
+            {
+                title: "FINALS Bulk Prep - GIZMO",
+                assessmentGroup: "finals", "module": "Exams",
+                section: "practice",
+                link: "https://share.gizmo.ai/s/JGZ0RA0MPRWKM?s=c&si=Z1jy8BFA46",
+                createdAt: "2026-11-30T01:41:11+08:00"
+            }
+        ],
 
         summatives: [],
 

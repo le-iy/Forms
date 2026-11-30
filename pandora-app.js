@@ -1119,8 +1119,8 @@
 
                                 <span class="library-row-meta">
                                     ${safe(resource.platform || resource.kind)}
-                                    ${resource.category
-                                        ? ` · ${safe(resource.category)}`
+                                    ${(isExamResource(resource) ? "Exams" : resource.category)
+                                        ? ` · ${safe((isExamResource(resource) ? "Exams" : resource.category))}`
                                         : ""}
                                 </span>
 
@@ -1492,7 +1492,7 @@
     // EDITORIAL SECTIONS WITHIN EACH MODULE
     // ==========================================
 
-    function isIT0204ExamResource(resource) { return ["FINALS Bulk Prep - GIZMO", "IT0204 Points", "IT0204 Points 2"].includes(resource.title); }
+    function isExamResource(resource) { return ["quiz","exam","gizmo","google-form","external-practice","flashcard"].includes(resource.contentType); }
 
     function moduleEditorialSections(resources) {
         const sections = [
@@ -1621,9 +1621,7 @@
 
         const modules = [
             ...new Set(
-                list.map(
-                    resource => resource.module ?? "Other"
-                )
+                list.filter(resource => !isExamResource(resource)).map(resource => resource.module === "Exams" ? "Other" : (resource.module ?? "Other"))
             )
         ].sort((a, b) => {
             if (a === "Other") return 1;
@@ -1633,9 +1631,7 @@
         });
 
         const allModules = new Set(
-            allResources.map(
-                resource => resource.module ?? "Other"
-            )
+            allResources.filter(resource => !isExamResource(resource)).map(resource => resource.module === "Exams" ? "Other" : (resource.module ?? "Other"))
         );
 
         return `
@@ -1683,16 +1679,15 @@
                 </div>
             </div>
 
-            <div class="subject-view-filter" data-view="modules" role="group" aria-label="Subject content"><button type="button" class="chip" data-subject-view="modules" aria-pressed="true">Modules</button><button type="button" class="chip" data-subject-view="exams" aria-pressed="false">Exams</button></div>
-            <div class="subject-view-filter" data-view="modules" role="group" aria-label="Subject content"><button type="button" class="chip active" data-content-view="modules" aria-pressed="true">Modules</button><button type="button" class="chip" data-content-view="exams" aria-pressed="false">Exams</button></div><div class="academic-module-list"><p class="empty subject-exams-empty">No exams added yet.</p>${(() => { const examResources = subject.id === "IT0204" ? list.filter(isIT0204ExamResource) : []; if (!examResources.length) return ""; return `<details class="academic-module" data-pq-quiz-only-module="Exams" data-exam-resources><summary class="academic-module-heading"><span class="academic-module-number" aria-hidden="true">${window.PandoraIcons.icon("quiz")}</span><span class="academic-module-title"><strong>Exams</strong><small>Exam prep materials</small></span><span class="academic-module-chevron" aria-hidden="true">⌄</span></summary><div class="academic-module-body">${moduleEditorialSections(examResources)}</div></details>`; })()}
+            <div class="subject-view-filter" data-view="modules" role="group" aria-label="Subject content"><button type="button" class="chip active" data-content-view="modules" aria-pressed="true">Modules</button><button type="button" class="chip" data-content-view="exams" aria-pressed="false">Exams</button></div><div class="academic-module-list"><p class="empty subject-exams-empty">No exams added yet.</p>${(() => { const examResources = list.filter(isExamResource); const groups = new Map(); examResources.forEach(resource => { const group = resource.assessmentGroup || "general"; if (!groups.has(group)) groups.set(group, []); groups.get(group).push(resource); }); return [...groups.entries()].map(([group, examResources]) => `<details class="academic-module" data-pq-quiz-only-module="Exams" data-assessment-group="${safe(group)}" data-linked-count="${examResources.length}" data-exam-resources><summary class="academic-module-heading"><span class="academic-module-number" aria-hidden="true">${window.PandoraIcons.icon("quiz")}</span><span class="academic-module-title"><strong>${safe(group === "general" ? "General Practice" : group.replace(/-/g, " ").replace(/\b\w/g, c => c.toUpperCase()).replace(/\bNetacad\b/g, "NetAcad"))}</strong><small>${examResources.length} ${examResources.length === 1 ? "resource" : "resources"}</small></span><span class="academic-module-chevron" aria-hidden="true">⌄</span></summary><div class="academic-module-body">${moduleEditorialSections(examResources)}</div></details>`).join(""); })()}
                 ${modules.length
                     ? modules.map((number, index) => {
 
-                        const resources = list.filter(resource => (resource.module ?? "Other") === number && (subject.id !== "IT0204" || !isIT0204ExamResource(resource))); if (!resources.length && subject.id === "IT0204" && list.some(resource => (resource.module ?? "Other") === number && isIT0204ExamResource(resource))) return "";
+                        const resources = list.filter(resource => (resource.module === "Exams" ? "Other" : (resource.module ?? "Other")) === number && !isExamResource(resource)); if (!resources.length && list.some(resource => (resource.module ?? "Other") === number && isExamResource(resource))) return "";
 
                         const label = number === "Other"
                             ? "Other Resources"
-                            : `Module ${number}`;
+                            : `Module ${number}${subject.moduleTitles?.[number] ? " — " + subject.moduleTitles[number] : ""}`;
 
                         return `
                             <details
@@ -1836,7 +1831,7 @@
             "All",
             ...new Set(
                 D.resources
-                    .filter((resource) => resource.kind === kind)
+                    .filter((resource) => (resource.pages ? resource.pages.includes(kind === "practice" ? "practice-links" : "reviewers") : resource.kind === kind))
                     .map((resource) => resource.platform)
                     .filter(Boolean)
             )
@@ -1909,7 +1904,7 @@
         const practice = kind === "practice";
 
         const list = D.resources.filter((resource) => {
-            if (resource.kind !== kind || !matching(resource)) {
+            if (!(resource.pages ? resource.pages.includes(kind === "practice" ? "practice-links" : "reviewers") : resource.kind === kind) || !matching(resource)) {
                 return false;
             }
 
@@ -4268,7 +4263,6 @@
 
 })();
 
-document.addEventListener("click", event => { const button = event.target.closest?.("button[data-subject-view]"); if (!button) return; const group = button.closest(".subject-view-filter"); group.dataset.view = button.dataset.subjectView; group.querySelectorAll("button[data-subject-view]").forEach(item => item.setAttribute("aria-pressed", String(item === button))); });
 
 /* Subject filter click handler */
 document.addEventListener("click", event => { const button = event.target.closest?.(".subject-view-filter button[data-content-view]"); if (!button) return; const group = button.parentElement; const list = group.nextElementSibling; if (!list?.matches(".academic-module-list")) return; group.dataset.view = list.dataset.contentView = button.dataset.contentView; for (const item of group.querySelectorAll("button")) { item.classList.toggle("active", item === button); item.setAttribute("aria-pressed", String(item === button)); } event.stopImmediatePropagation(); }, true);

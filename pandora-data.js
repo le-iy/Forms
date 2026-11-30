@@ -158,7 +158,7 @@ function getModuleNumber(title) {
    ========================================================== */
 
 function resolveModule(resource) {
-    const value = resource.module;
+    const value = resource.module; if (String(value).trim().toLowerCase() === "exams") return "Exams";
 
     if (
         value !== undefined &&
@@ -232,7 +232,7 @@ function convertSubject(subject) {
     return {
         id: subjectCode,
 
-        name: subject.name || subjectCode,
+        name: subject.name || subjectCode, moduleTitles: subject.moduleTitles || {},
 
         color: subjectColors[subjectCode] || "pink"
     };
@@ -255,6 +255,8 @@ function convertSubject(subject) {
    - Explicit / automatically resolved module
    - Editorial section
    ========================================================== */
+
+const PANDORA_CONTENT_ROUTING = Object.freeze({quiz:["courses","quiz-studio"],exam:["courses","quiz-studio"],reviewer:["courses","reviewers"],reference:["courses","reviewers"],gizmo:["courses","practice-links"],flashcard:["courses","practice-links"],lecture:["courses","reviewers"],"google-form":["courses","practice-links"],"external-practice":["courses","practice-links"]}); function resolveContentType(resource,category){const t=String(resource.contentType||resource.type||"").trim().toLowerCase();if(Object.prototype.hasOwnProperty.call(PANDORA_CONTENT_ROUTING,t))return t;const p=getPlatform(resource),s=resolveSection(resource,category);if(p==="Gizmo")return "gizmo";if(p==="Google Forms")return "google-form";if(s==="references")return "reference";if(s==="reviewers"||p==="PDF")return "reviewer";return "external-practice";} function resolveContentPages(type){return [...(PANDORA_CONTENT_ROUTING[type]||["courses"])];}
 
 function convertResource(
     resource,
@@ -287,9 +289,9 @@ function convertResource(
 
         platform: getPlatform(resource),
 
-        module: resolveModule(resource),
+        module: resolveModule(resource), assessmentGroup: String(resource.assessmentGroup ?? "general").trim().toLowerCase() || "general", coverage: Array.isArray(resource.coverage) ? [...new Set(resource.coverage.map(Number).filter(n => Number.isSafeInteger(n) && n > 0))].sort((a,b) => a-b) : [],
 
-        section: resolveSection(resource, category),
+        section: resolveSection(resource, category), contentType: resolveContentType(resource, category), pages: resolveContentPages(resolveContentType(resource, category)),
 
         createdAt: resource.createdAt || "",
         url: resourceUrl,

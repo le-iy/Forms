@@ -1345,7 +1345,7 @@
        NAVIGATION
        ====================================================== */
 
-    function openLibrary() {
+    function openLibrary() { state.subject = "all"; state.kind = "all"; state.search = ""; state.sort = "subject";
         state.view = "library";
         state.quizId = null;
         state.attemptId = null;

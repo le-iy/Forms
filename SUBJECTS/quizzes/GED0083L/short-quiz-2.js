@@ -3,6 +3,7 @@ window.PandoraQuizzes.register({
   id: "GED0083L-M02-SQ02",
   subject: "GED0083L",
   module: 2,
+  assessmentGroup: "short-quizzes",
   title: "Short Quiz 2 - Thermal Expansion",
   kind: "formative",
   version: 1,

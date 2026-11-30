@@ -3,6 +3,7 @@ window.PandoraQuizzes.register({
   id: "IT0035L-M04-MIDTERM",
   subject: "IT0035L",
   module: "Exams",
+  assessmentGroup: "midterm",
   title: "Midterm Exam",
   kind: "exam",
   version: 1,

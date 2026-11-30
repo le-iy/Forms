@@ -409,17 +409,17 @@
         const details = document.createElement("details");
 
         details.className = "academic-module";
-        details.dataset.pqQuizOnlyModule = String(number);
+        details.dataset.pqQuizOnlyModule = "Exams"; details.dataset.assessmentGroup = String(number);
 
         details.innerHTML = `
             <summary class="academic-module-heading">
                 <span class="academic-module-number">
-                    ${number === "Exams" ? window.PandoraIcons.icon("quiz") : number}
+                    ${window.PandoraIcons.icon("quiz")}
                 </span>
 
                 <span class="academic-module-title">
-                    <strong>${number === "Exams" ? "Exams" : `Module ${number}`}</strong>
-                    <small>${number === "Exams" ? "Midterms and finals" : "Built-in quizzes"}</small>
+                    <strong></strong>
+                    <small>Built-in practice tests</small>
                 </span>
 
                 <span class="academic-module-chevron">
@@ -432,41 +432,15 @@
             </div>
         `;
 
+        details.querySelector(".academic-module-title strong").textContent = number === "general" ? "General Practice" : String(number).replace(/-/g, " ").replace(/\b\w/g, c => c.toUpperCase()).replace(/\bNetacad\b/g, "NetAcad");
         return details;
     }
 
-    function getModuleNumber(details) {
-        const label = details.querySelector(
-            ".academic-module-number"
-        )?.textContent.trim();
+    function getModuleNumber(details) { return details.dataset.pqQuizOnlyModule === "Exams" ? (details.dataset.assessmentGroup || "general") : null; }
 
-        const number = details.dataset.pqQuizOnlyModule === "Exams" ? "Exams" : Number(label);
+    
 
-        if (details.dataset.pqQuizOnlyModule === "Exams") return "Exams"; return Number.isSafeInteger(number) && number > 0
-            ? number
-            : null;
-    }
-
-    function insertModuleInOrder(list, details, number) {
-        const modules = [
-            ...list.querySelectorAll(
-                ":scope > details.academic-module"
-            )
-        ];
-
-        const next = modules.find(existing => {
-            const current = getModuleNumber(existing);
-
-            // "Other Resources" goes after numbered modules.
-            return number === "Exams" ? current === null : current === null || current === "Exams" || current > number;
-        });
-
-        if (next) {
-            list.insertBefore(details, next);
-        } else {
-            list.appendChild(details);
-        }
-    }
+    function assessmentRank(group) { const ranks = {"assessment-1":10,"assessment-2":20,"midterm":30,"assessment-3":40,"assessment-4":50,"finals":60,"netacad-practice":70,"general":9999}; const match = /^assessment-(\d+)$/.exec(group); if (match) { const n = Number(match[1]); return n <= 2 ? n * 10 : 30 + (n - 2) * 10; } return group === "finals" ? 10000 : group === "netacad-practice" ? 10010 : group === "general" ? 99999 : Object.prototype.hasOwnProperty.call(ranks, group) ? ranks[group] : 20000; } function compareAssessmentGroups(a,b) { return assessmentRank(a)-assessmentRank(b) || String(a).localeCompare(String(b),undefined,{numeric:true}); } function sortAssessmentGroups(list) { const current = [...list.querySelectorAll(":scope > details[data-assessment-group]")]; const sorted = [...current].sort((a,b)=>compareAssessmentGroups(a.dataset.assessmentGroup,b.dataset.assessmentGroup)); if(current.some((item,index)=>item!==sorted[index])) sorted.forEach(item=>list.appendChild(item)); } function insertModuleInOrder(list, details, number) { const next = [...list.querySelectorAll(":scope > details.academic-module")].find(existing => { const current = getModuleNumber(existing); return current !== null && String(current).localeCompare(String(number), undefined, { numeric: true }) > 0; }); if (next) list.insertBefore(details, next); else list.appendChild(details); }
 
     /* ======================================================
        08. INSTALL QUIZZES INTO SUBJECT MODULES
@@ -489,22 +463,14 @@
 
         const grouped = new Map();
 
-        quizzes.forEach(quiz => {
-            if (!grouped.has(quiz.module)) {
-                grouped.set(quiz.module, []);
-            }
-
-            grouped.get(quiz.module).push(quiz);
-        });
+        quizzes.forEach(quiz => { const group = quiz.assessmentGroup || "general"; if (!grouped.has(group)) grouped.set(group, []); grouped.get(group).push(quiz); });
 
         // Remove outdated quiz-only modules when
         // they no longer have registered quizzes.
         moduleList.querySelectorAll(
             "[data-pq-quiz-only-module]:not([data-exam-resources])"
         ).forEach(details => {
-            const number = details.dataset.pqQuizOnlyModule === "Exams" ? "Exams" : Number(
-                details.dataset.pqQuizOnlyModule
-            );
+            const number = getModuleNumber(details);
 
             if (!grouped.has(number)) {
                 details.remove();
@@ -538,7 +504,7 @@
 
             if (number === null) return;
 
-            const moduleQuizzes = grouped.get(number) || [];
+            const moduleQuizzes = grouped.get(number) || []; const total = Number(details.dataset.linkedCount || 0) + moduleQuizzes.length; const subtitle = details.querySelector(".academic-module-title small"); const countLabel = `${total} ${total === 1 ? "resource" : "resources"}`; if (subtitle && subtitle.textContent !== countLabel) subtitle.textContent = countLabel;
 
             const body = details.querySelector(
                 ".academic-module-body"
@@ -596,6 +562,7 @@
                 sections.prepend(replacement);
             }
         });
+        sortAssessmentGroups(moduleList);
     }
 
     /* ======================================================

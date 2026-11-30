@@ -45,40 +45,33 @@
        ====================================================== */
 
     const QUIZ_FILES = [
-
-        // GED0083 — Physics 2 Lecture
         "./SUBJECTS/quizzes/GED0083/formative-1.js",
-        "./SUBJECTS/quizzes/GED0083/formative-3.js",
         "./SUBJECTS/quizzes/GED0083/formative-2.js",
-        "./SUBJECTS/quizzes/GED0083/midterm-exam.js",
-        "./SUBJECTS/quizzes/GED0083/formative-5.js",
+        "./SUBJECTS/quizzes/GED0083/formative-3.js",
         "./SUBJECTS/quizzes/GED0083/formative-4.js",
+        "./SUBJECTS/quizzes/GED0083/formative-5.js",
         "./SUBJECTS/quizzes/GED0083/formative-6.js",
         "./SUBJECTS/quizzes/GED0083/formative-7.js",
         "./SUBJECTS/quizzes/GED0083/formative-8.js",
         "./SUBJECTS/quizzes/GED0083/formative-9.js",
-
-        // GED0083L — Physics 2 Laboratory
-        "./SUBJECTS/quizzes/GED0083L/short-quiz-3.js",
-        "./SUBJECTS/quizzes/GED0083L/short-quiz-2.js",
+        "./SUBJECTS/quizzes/GED0083/midterm-exam.js",
         "./SUBJECTS/quizzes/GED0083L/short-quiz-1.js",
-
-        // IT0015 — Networking 2
+        "./SUBJECTS/quizzes/GED0083L/short-quiz-2.js",
+        "./SUBJECTS/quizzes/GED0083L/short-quiz-3.js",
         "./SUBJECTS/quizzes/IT0015/diagnostic-2.js",
-        "./SUBJECTS/quizzes/IT0015/summative-2.js",
         "./SUBJECTS/quizzes/IT0015/formative-2.js",
-
-        // IT0035 — Applied Operating System
+        "./SUBJECTS/quizzes/IT0015/summative-2.js",
         "./SUBJECTS/quizzes/IT0035/diagnostic-test.js",
+        "./SUBJECTS/quizzes/IT0035/formative-1.js",
         "./SUBJECTS/quizzes/IT0035/formative-2.js",
-        "./SUBJECTS/quizzes/IT0035/seatwork-2.js",
-        "./SUBJECTS/quizzes/IT0035/seatwork-1.js",
-        "./SUBJECTS/quizzes/IT0035/summative-1.js",
-        "./SUBJECTS/quizzes/IT0035/midterm-exam.js",
         "./SUBJECTS/quizzes/IT0035/formative-3.js",
-
-        // IT0035L — Applied Operating System Laboratory
-        "./SUBJECTS/quizzes/IT0035L/midterm-exam.js",
+        "./SUBJECTS/quizzes/IT0035/formative-6.js",
+        "./SUBJECTS/quizzes/IT0035/midterm-exam.js",
+        "./SUBJECTS/quizzes/IT0035/seatwork-1.js",
+        "./SUBJECTS/quizzes/IT0035/seatwork-2.js",
+        "./SUBJECTS/quizzes/IT0035/summative-1.js",
+        "./SUBJECTS/quizzes/IT0035L/it0035l-final-comprehensive-exam.js",
+        "./SUBJECTS/quizzes/IT0035L/it0035l-final-exam.js",
         "./SUBJECTS/quizzes/IT0035L/it0035l-m1-ch02-exam.js",
         "./SUBJECTS/quizzes/IT0035L/it0035l-m1-ch03-exam.js",
         "./SUBJECTS/quizzes/IT0035L/it0035l-m2-ch04-exam.js",
@@ -96,33 +89,25 @@
         "./SUBJECTS/quizzes/IT0035L/it0035l-m7-ch16-exam.js",
         "./SUBJECTS/quizzes/IT0035L/it0035l-m8-ch17-exam.js",
         "./SUBJECTS/quizzes/IT0035L/it0035l-m8-ch18-exam.js",
-        "./SUBJECTS/quizzes/IT0035L/it0035l-final-exam.js",
-        "./SUBJECTS/quizzes/IT0035L/it0035l-final-comprehensive-exam.js",
-
-        // IT0037 — System Analysis and Design
+        "./SUBJECTS/quizzes/IT0035L/midterm-exam.js",
         "./SUBJECTS/quizzes/IT0037/diagnostic-2.js",
-
-        // IT0049 — Web System Technologies
         "./SUBJECTS/quizzes/IT0049/formative-3.js",
-        "./SUBJECTS/quizzes/IT0049/summative-1.js",
-        "./SUBJECTS/quizzes/IT0049/summative-3.js",
         "./SUBJECTS/quizzes/IT0049/formative-5.js",
+        "./SUBJECTS/quizzes/IT0049/summative-1.js",
         "./SUBJECTS/quizzes/IT0049/summative-2.js",
-
-        // IT0204 — Cybersecurity and Privacy
-        "./SUBJECTS/quizzes/IT0204/summative-1.js",
+        "./SUBJECTS/quizzes/IT0049/summative-3.js",
         "./SUBJECTS/quizzes/IT0204/diagnostic-2.js",
-        "./SUBJECTS/quizzes/IT0204/long-quiz-1.js",
-        "./SUBJECTS/quizzes/IT0204/summative-2.js",
-        "./SUBJECTS/quizzes/IT0204/formative-4.js",
+        "./SUBJECTS/quizzes/IT0204/diagnostic-4.js",
         "./SUBJECTS/quizzes/IT0204/formative-3.js",
-        "./SUBJECTS/quizzes/IT0204/summative-3.js",
+        "./SUBJECTS/quizzes/IT0204/formative-4.js",
         "./SUBJECTS/quizzes/IT0204/formative-5.js",
-        "./SUBJECTS/quizzes/IT0204/formative-8.js",
         "./SUBJECTS/quizzes/IT0204/formative-6.js",
         "./SUBJECTS/quizzes/IT0204/formative-7.js",
-        "./SUBJECTS/quizzes/IT0204/diagnostic-4.js"
-
+        "./SUBJECTS/quizzes/IT0204/formative-8.js",
+        "./SUBJECTS/quizzes/IT0204/long-quiz-1.js",
+        "./SUBJECTS/quizzes/IT0204/summative-1.js",
+        "./SUBJECTS/quizzes/IT0204/summative-2.js",
+        "./SUBJECTS/quizzes/IT0204/summative-3.js"
     ];
 
     /* ======================================================

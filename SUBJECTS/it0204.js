@@ -12,6 +12,7 @@ const IT0204 = {
         formatives: [
             {
                 title: "Formative 1- GIZMO",
+                assessmentGroup: "assessment-1",
                 section: "practice",
                 description: "Src: CANVAS",
                 link: "https://gizmo.ai/deck/101091875?p=bd7lZtih7T4&t=1&featureId=2&deckName=Formative+1&deckColour=2dd4bf&senderName=Nei&numDeckCards=30&senderUserId=12419649&source=copy",
@@ -19,6 +20,7 @@ const IT0204 = {
             },
             {
                 title: "Formative 2 - GIZMO",
+                assessmentGroup: "assessment-1",
                 section: "practice",
                 description: "Src: CANVAS",
                 link: "https://gizmo.ai/deck/101092814?p=OMITWmGZgiU&t=1&featureId=2&deckName=Formative+2&deckColour=2dd4bf&senderName=Nei&senderUserId=12419649&source=copy",
@@ -26,6 +28,7 @@ const IT0204 = {
             },
             {
                 title: "FINALS Bulk Prep - GIZMO",
+                assessmentGroup: "finals", "module": "Exams",
                 section: "practice",
                 link: "https://share.gizmo.ai/s/RDD4N5X7Z8286?s=c&si=4UiVwa9VnO",
                 createdAt: "2026-11-27T22:45:58.8235385Z"
@@ -44,10 +47,10 @@ const IT0204 = {
             {"title":"Module 6 - International Legal Aspects, Laws, and Regulation - Global Data Protection","module":6,"section":"reviewers","link":"File_Bank/IT0204/Module 6 -International Legal Aspects, Laws, and Regulation - Global Data Protection.pptx.pdf"},
             {"title":"Module 7 - Legal and Ethical Considerations in Emerging Technologies","module":7,"section":"reviewers","link":"File_Bank/IT0204/Module 7 - Legal and Ethical Considerations in Emerging Technologies.pptx.pdf"},
             {"title":"Module 8 - Key Issues in Cybersecurity The Philippine Context","module":8,"section":"reviewers","link":"File_Bank/IT0204/Module 8 - Key Issues in Cybersecurity The Philippine Context.pptx.pdf"},
-            {"title":"IT0204 Points","section":"reviewers","link":"File_Bank/IT0204/IT0204 Points.pdf",
+            {"title":"IT0204 Points", "module": "Exams","section":"reviewers","link":"File_Bank/IT0204/IT0204 Points.pdf",
                 createdAt: "2026-11-27T23:51:05.5646948Z"
             },
-            {"title":"IT0204 Points 2","section":"reviewers","link":"File_Bank/IT0204/IT0204 Points 2.pdf",
+            {"title":"IT0204 Points 2", "module": "Exams","section":"reviewers","link":"File_Bank/IT0204/IT0204 Points 2.pdf",
                 createdAt: "2026-11-27T23:51:05.5646948Z"
             }
         ]

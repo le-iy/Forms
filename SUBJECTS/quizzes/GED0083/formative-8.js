@@ -3,6 +3,7 @@ window.PandoraQuizzes.register({
   id: "GED0083-M08-F08",
   subject: "GED0083",
   module: 8,
+  assessmentGroup: "assessment-8",
   title: "Formative Assessment 8",
   kind: "formative",
   version: 1,

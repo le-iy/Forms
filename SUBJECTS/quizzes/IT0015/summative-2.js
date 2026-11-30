@@ -3,6 +3,7 @@ window.PandoraQuizzes.register({
   id: "IT0015-M05-S02",
   subject: "IT0015",
   module: 5,
+  assessmentGroup: "assessment-2",
   title: "Summative Assessment 2",
   kind: "summative",
   version: 1,

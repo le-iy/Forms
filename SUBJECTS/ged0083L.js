@@ -12,6 +12,7 @@ const GED0083L = {
         formatives: [
             {
                 title: "Formative 1",
+                assessmentGroup: "assessment-1",
                 module: 1,
                 section: "practice",
                 description: "[GENERATED] Gizmo",

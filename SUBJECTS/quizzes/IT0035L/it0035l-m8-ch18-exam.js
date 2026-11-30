@@ -2,6 +2,7 @@ window.PandoraQuizzes.register({
   id: "IT0035L-M8-CH18-EXAM",
   subject: "IT0035L",
   module: 8,
+  assessmentGroup: "netacad-practice",
   title: "Chapter 18 Exam - Netacad",
   kind: "exam",
   version: 1,

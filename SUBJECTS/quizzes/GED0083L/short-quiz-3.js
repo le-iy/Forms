@@ -3,6 +3,7 @@ window.PandoraQuizzes.register({
   id: "GED0083L-M03-SQ03",
   subject: "GED0083L",
   module: 3,
+  assessmentGroup: "short-quizzes",
   title: "Short Quiz 3 - Van de Graaff",
   kind: "formative",
   version: 1,

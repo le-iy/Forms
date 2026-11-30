@@ -3,6 +3,7 @@ window.PandoraQuizzes.register({
   id: "IT0035-M03-SW02",
   subject: "IT0035",
   module: 3,
+  assessmentGroup: "seatworks",
   title: "Seatwork 2",
   kind: "practice",
   version: 1,

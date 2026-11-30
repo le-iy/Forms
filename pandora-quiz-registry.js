@@ -622,7 +622,7 @@
             createdAt,
             showOnHome: quiz.showOnHome ?? true,
             pdfCopy: quiz.pdfCopy ?? null,
-            questionCount: quiz.questions.length
+            assessmentGroup: String(quiz.assessmentGroup ?? "general").trim().toLowerCase() || "general", coverage: Array.isArray(quiz.coverage) ? [...new Set(quiz.coverage.map(Number).filter(n => Number.isSafeInteger(n) && n > 0))].sort((a,b) => a-b) : [], questionCount: quiz.questions.length
         });
     }
 
@@ -750,7 +750,7 @@
                 questionCount: quiz.questionCount,
                 createdAt: quiz.createdAt,
                 showOnHome: quiz.showOnHome,
-                pdfCopy: quiz.pdfCopy
+                assessmentGroup: quiz.assessmentGroup ?? "general", coverage: [...(quiz.coverage ?? [])], pdfCopy: quiz.pdfCopy
             }));
     }
 

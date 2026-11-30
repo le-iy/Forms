@@ -3,6 +3,7 @@ window.PandoraQuizzes.register({
   id: "IT0015-M04-F02",
   subject: "IT0015",
   module: 4,
+  assessmentGroup: "assessment-2",
   title: "Formative Assessment 2",
   kind: "formative",
   version: 1,

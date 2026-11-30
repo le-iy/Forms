@@ -3,6 +3,7 @@ window.PandoraQuizzes.register({
   id: "IT0204-M07-DIAG04",
   subject: "IT0204",
   module: 7,
+  assessmentGroup: "assessment-4",
   title: "Diagnostic Assessment 4",
   kind: "practice",
   version: 1,

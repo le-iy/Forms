@@ -2,6 +2,7 @@ window.PandoraQuizzes.register({
   id: "IT0035L-FINAL-EXAM",
   subject: "IT0035L",
   module: "Exams",
+  assessmentGroup: "finals",
   title: "Final Exam (Modules 10-18) - Netacad",
   kind: "exam",
   version: 1,
