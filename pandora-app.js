@@ -1524,15 +1524,7 @@
                             resource.section || ""
                         ).toLowerCase();
 
-                        const resolved = [
-                            "reviewers",
-                            "practice",
-                            "references"
-                        ].includes(explicit)
-                            ? explicit
-                            : resource.kind === "reviewer"
-                                ? "reviewers"
-                                : "practice";
+                        const resolved = resource.contentType === "reference" ? "references" : ["reviewer", "lecture"].includes(resource.contentType) ? (explicit === "references" ? "references" : "reviewers") : isExamResource(resource) ? "practice" : ["reviewers", "practice", "references"].includes(explicit) ? explicit : resource.kind === "reviewer" ? "reviewers" : "practice";
 
                         return resolved === section.id;
                     });
