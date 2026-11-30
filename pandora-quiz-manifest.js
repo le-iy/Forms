@@ -68,6 +68,7 @@
         "./SUBJECTS/quizzes/IT0035/formative-3.js",
         "./SUBJECTS/quizzes/IT0035/formative-5.js",
         "./SUBJECTS/quizzes/IT0035/formative-6.js",
+        "./SUBJECTS/quizzes/IT0035/it0035-finals-bulk-prep-canvas.js",
         "./SUBJECTS/quizzes/IT0035/midterm-exam.js",
         "./SUBJECTS/quizzes/IT0035/seatwork-1.js",
         "./SUBJECTS/quizzes/IT0035/seatwork-2.js",

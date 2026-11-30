@@ -11,7 +11,18 @@ const IT0035 = {
     categories: {
         formatives: [],
 
-        summatives: [],
+        summatives: [
+            {
+                title: "Finals Bulk Prep - Gizmo",
+                module: "Exams",
+                contentType: "gizmo",
+                assessmentGroup: "finals",
+                coverage: [1, 2, 3, 4, 5, 6],
+                section: "practice",
+                description: "Comprehensive Finals Reviewer",
+                link: "Bulk Files - Generated https://share.gizmo.ai/s/JYMYWYPV81136?s=c&si=XdT3o6EePI"
+            }
+        ],
 
         reviewers: [
             {
