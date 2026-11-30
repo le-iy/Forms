@@ -20,7 +20,8 @@ const IT0035 = {
                 coverage: [1, 2, 3, 4, 5, 6],
                 section: "practice",
                 description: "Comprehensive Finals Reviewer",
-                link: "IT0035 https://gizmo.ai/deck-clip/123013192?p=9Biv0j9KSEQ&t=1&featureId=2&deckName=IT0035&deckColour=38bdf8&senderName=Nei&senderUserId=12419649&senderProfilePicture=https%3A%2F%2Fcdn.gizmo.ai%2Fprofile-pictures-new%2Favatar-8.png&sg=eyJhbGciOiJFZERTQSIsImtpZCI6InNnLXByb2R1Y3Rpb24tMSIsInR5cCI6IkpXVCJ9.eyJhdWQiOiJzaGFyZS1ncmFudCIsInN1YiI6IjEyNDE5NjQ5IiwiZGVjayI6MTIzMDEzMTkyLCJwZXJtIjoxLCJpYXQiOjE3OTYwNzc0NjEsImV4cCI6MTc5NzI4NzA2MSwianRpIjoiU0EwVFJPUmVaNDZiYlBPajgzLXhRdyJ9.lNzrJ82D83O09Ye4VSVxAmfy2sXzVM1lW2GGwdsaiXPHGScv_LB4V1WCyUvMc2PYGU6aBrIpk5H0xU7a679hDA&variant=deck-app-clip-links-v2&numDeckCards=280&source=copy&si=5oPaMV5g9Y"
+                link: "IT0035 https://gizmo.ai/deck-clip/123013192?p=9Biv0j9KSEQ&t=1&featureId=2&deckName=IT0035&deckColour=38bdf8&senderName=Nei&senderUserId=12419649&senderProfilePicture=https%3A%2F%2Fcdn.gizmo.ai%2Fprofile-pictures-new%2Favatar-8.png&sg=eyJhbGciOiJFZERTQSIsImtpZCI6InNnLXByb2R1Y3Rpb24tMSIsInR5cCI6IkpXVCJ9.eyJhdWQiOiJzaGFyZS1ncmFudCIsInN1YiI6IjEyNDE5NjQ5IiwiZGVjayI6MTIzMDEzMTkyLCJwZXJtIjoxLCJpYXQiOjE3OTYwNzc0NjEsImV4cCI6MTc5NzI4NzA2MSwianRpIjoiU0EwVFJPUmVaNDZiYlBPajgzLXhRdyJ9.lNzrJ82D83O09Ye4VSVxAmfy2sXzVM1lW2GGwdsaiXPHGScv_LB4V1WCyUvMc2PYGU6aBrIpk5H0xU7a679hDA&variant=deck-app-clip-links-v2&numDeckCards=280&source=copy&si=5oPaMV5g9Y",
+                createdAt: "2026-12-01T06:24:23+08:00"
             }
         ],
 
