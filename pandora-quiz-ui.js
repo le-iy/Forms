@@ -290,6 +290,7 @@
     }
 
     function getCorrectAnswerText(question) {
+        if (["matching","ordering"].includes(question.type)) return displayAnswer(question,question.correctAnswer);
         if (question.type === "multiple_choice") {
             return question.options[question.correctAnswer] ?? "—";
         }
@@ -308,6 +309,7 @@
     }
 
     function displayAnswer(question, answer) {
+        if (["matching","ordering"].includes(question.type)) return Array.isArray(answer)?answer.map((v,i)=>question.type==="matching"?`${question.items[i]} → ${question.options[v]}`:`${i+1}. ${question.options[v]}`).join(" | "):"Unanswered";
         if (!answered(answer)) return "Unanswered";
 
         if (question.type === "multiple_choice") {
@@ -620,6 +622,7 @@
     
 
     function questionChoices(question, answer, locked) {
+        if (["matching","ordering"].includes(question.type)) { const items = question.type === "matching" ? question.items : question.options.map((_,i)=>`Position ${i+1}`); return `<div class="pq-structured">${items.map((item,i)=>`<label class="pq-structured-row"><span>${escapeHTML(item)}</span><select data-pq-structured="${i}" ${locked?"disabled":""}><option value="">Select answer...</option>${question.options.map((option,j)=>`<option value="${j}" ${answer?.[i]===j?"selected":""}>${escapeHTML(option)}</option>`).join("")}</select></label>`).join("")}</div>`; }
 
         /* ==============================================
            IDENTIFICATION — unchanged
@@ -1581,6 +1584,7 @@
 
 
     function handleChange(event) {
+        if (event.target.matches?.("[data-pq-structured]")) { const attempt=activeAttempt(); if(!attempt || attempt.status!=="in_progress") return; const id=attempt.questionOrder[attempt.currentQuestion]; const values=[...root.querySelectorAll("[data-pq-structured]")].map(el=>el.value); if(values.every(v=>v!=="")) { try { Sessions.saveAnswer(attempt.id,id,values.map(Number)); render(); } catch(error) { alert(error.message); } } else { Sessions.saveAnswer(attempt.id,id,null); } return; }
         const target = event.target;
 
         if (!(target instanceof HTMLElement)) {

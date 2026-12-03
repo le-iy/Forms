@@ -334,6 +334,7 @@
        ====================================================== */
 
     function validateAnswer(question, answer) {
+        if (question.type === "matching" || question.type === "ordering") { if (answer === null || answer === undefined || answer === "") return null; const count = question.type === "matching" ? question.items.length : question.options.length; if (!Array.isArray(answer) || answer.length !== count || !answer.every(i => Number.isInteger(i) && i >= 0 && i < question.options.length) || (question.type === "ordering" && new Set(answer).size !== count)) throw new Error("Invalid structured answer."); return [...answer]; }
         if (
             answer === null ||
             answer === undefined ||
@@ -416,6 +417,7 @@
        ====================================================== */
 
     function answerIsCorrect(question, answer) {
+        if (question.type === "matching" || question.type === "ordering") return Array.isArray(answer) && answer.length === question.correctAnswer.length && question.correctAnswer.every((value, index) => value === answer[index]);
         if (!isAnswered(answer)) {
             return false;
         }

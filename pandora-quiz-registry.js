@@ -28,7 +28,9 @@
         "multiple_choice",
         "multiple_select",
         "true_false",
-        "identification"
+        "identification",
+        "matching",
+        "ordering"
     ]);
 
     const supportedKinds = Object.freeze([
@@ -414,6 +416,8 @@
                 }
             }
         }
+
+        if (question.type === "matching" || question.type === "ordering") { const answers = question.correctAnswer; if (!validOptions(question.options)) fail(`Question ${number} needs valid options.`); if (question.type === "matching" && !validOptions(question.items)) fail(`Question ${number} needs valid matching items.`); const count = question.type === "matching" ? question.items.length : question.options.length; if (!Array.isArray(answers) || answers.length !== count || !answers.every(answer => validOptionIndex(answer, question.options)) || (question.type === "ordering" && new Set(answers).size !== count)) fail(`Question ${number} has invalid answer indices.`); }
 
         validateDisplay(question, number);
         validateImages(question, number, subject);
